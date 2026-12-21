@@ -1,6 +1,6 @@
 # 需求与计划资料入口
 
-吕典第一天提交的 7 份 DOCX 原件保存在 [team-deliverables/吕典](../../team-deliverables/吕典/)。本目录保留分类收件入口，未重复放第二份 Word 副本。
+阮清第一天提交的 7 份 DOCX 的公开化名副本保存在 [team-deliverables/吕典](../../team-deliverables/吕典/)。仓库外原件不改；公开副本的正文、表格、署名与文档属性使用化名，实际文件/目录名保留，因此路径中仍有原名。本目录保留分类收件入口，未重复放第二份 Word 副本。
 
 | 文档 | 性质 |
 | --- | --- |
@@ -12,4 +12,4 @@
 | 06 记录模板 | 模板，不是验收记录 |
 | 07 技术选型 | 计划技术栈（如 Python 3.11、Django 4.2、DRF、MySQL 等），明确表示计划版本未验证 |
 
-第一天实际使用 Python 3.15.2、Django 6.1.4、SQLite、原生 JsonResponse；前端 Vue 3/Vite 6/Router/Axios/原生 CSS。两者不一致。第二天应先确认冻结哪套最小栈，再修订计划稿；存档原件不改。
+第一天实际使用 Python 3.15.2、Django 6.1.4、SQLite、原生 JsonResponse；前端 Vue 3/Vite 6/Router/Axios/原生 CSS。两者不一致。第二天应先确认冻结哪套最小栈，再修订计划稿；公开副本仅作隐私脱敏和化名，仓外存档原件不改，计划稿内容不代表已完成。

@@ -59,7 +59,7 @@ takeaway-system/frontend/
 ├── README.md               # 本文件（运行说明）
 ├── 今日开发记录.md          # 2026-12-21 当日开发记录（环境版本/验证结果/待办）
 ├── docs/
-│   └── 接口对接说明.md      # Django 接口契约与对接步骤（待与张文博确认）
+│   └── 接口对接说明.md      # Django 接口契约与对接步骤（待与岑远确认）
 ├── screenshots/            # 首页运行截图（桌面端）
 │   ├── home-desktop.png
 │   └── home-interaction.png
@@ -90,7 +90,7 @@ takeaway-system/frontend/
 | 变量 | 说明 | 开发默认 | 生产默认 |
 | --- | --- | --- | --- |
 | `VITE_APP_TITLE` | 应用标题 | 外卖点餐系统 | 同左 |
-| `VITE_API_BASE_URL` | Axios 基础地址（**待与张文博确认端口/前缀**） | `http://127.0.0.1:8000` | `http://127.0.0.1:8000` |
+| `VITE_API_BASE_URL` | Axios 基础地址（**待与岑远确认端口/前缀**） | `http://127.0.0.1:8000` | `http://127.0.0.1:8000` |
 | `VITE_USE_MOCK` | 是否使用本地 Mock（`true`/`false`） | `true` | `false` |
 
 > 修改 `.env.*` 后需重启 `npm run dev` 才会生效（Vite 环境变量在启动时注入）。
@@ -112,7 +112,7 @@ takeaway-system/frontend/
 
 详细契约见 **[`接口对接说明.md`](接口对接说明.md)**（归档为扁平目录，原 README 的 docs/ 相对链接已修正），简要步骤：
 
-1. 启动 Django 后端（约定 `127.0.0.1:8000`，**端口与接口前缀待与张文博确认**）。
+1. 启动 Django 后端（约定 `127.0.0.1:8000`，**端口与接口前缀待与岑远确认**）。
 2. 将 `.env.development` 中 `VITE_USE_MOCK` 改为 `false`。
 3. 后端统一返回 `{ "code": 0, "message": "success", "data": {...} }`；
    `src/api/request.js` 响应拦截器会自动解包 `data`，`code !== 0` 走错误处理。

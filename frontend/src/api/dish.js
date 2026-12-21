@@ -4,7 +4,7 @@
  * 当前 VITE_USE_MOCK=true 时返回 src/mock/data.js 本地数据；
  * 改为 false 后走 Axios 请求 Django 后端（尚未联调，接口路径为约定占位）。
  *
- * 【TODO / 待与张文博确认】
+ * 【TODO / 待与岑远确认】
  * 1. 后端实际端口与接口前缀（当前 baseURL 默认 http://127.0.0.1:8000，路径暂写 /api/...）；
  * 2. 列表响应是否为 { code, message, data: { list, total, page, pageSize } }；
  * 3. 分类、菜品字段名是否与 mock 一致（id / name / price / image / categoryId ...）；
