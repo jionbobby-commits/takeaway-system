@@ -1,0 +1,44 @@
+# Python 虚拟环境与缓存
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 本地环境变量与日志（不要提交真实密钥）
+.env
+.env.local
+.env.*.local
+*.log
+
+# 本地数据库与 SQLite 运行文件
+db.sqlite3
+db.sqlite3-*
+*.sqlite3
+*.sqlite3-*
+db.sqlite3.bak*
+
+# Node / Vite 依赖和构建产物
+node_modules/
+dist/
+.vite/
+coverage/
+npm-debug.log*
+
+# 编辑器与系统临时文件
+.idea/
+.vscode/
+.history/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Django 本地静态文件收集目录
+backend/staticfiles/
+media/

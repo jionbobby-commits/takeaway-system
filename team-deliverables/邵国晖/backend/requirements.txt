@@ -1,0 +1,12 @@
+# 外卖点餐系统后端依赖
+# 使用方法：pip install -r requirements.txt
+#
+# Django 6.1.4 及其自动安装的运行依赖：
+#   asgiref  —— ASGI 网关接口支持
+#   sqlparse —— SQL 解析
+#   tzdata   —— 时区数据（Windows 上使用 Asia/Shanghai 需要）
+
+Django==6.1.4
+asgiref==3.14.0
+sqlparse==0.6.1
+tzdata==2026.6
