@@ -12,4 +12,4 @@
 | 06 记录模板 | 模板，不是验收记录 |
 | 07 技术选型 | 计划技术栈（如 Python 3.11、Django 4.2、DRF、MySQL 等），明确表示计划版本未验证 |
 
-第一天实际使用 Python 3.15.2、Django 6.1.4、SQLite、原生 JsonResponse；前端 Vue 3/Vite 6/Router/Axios/原生 CSS。两者不一致。第二天应先确认冻结哪套最小栈，再修订计划稿；公开副本仅作隐私脱敏和化名，仓外存档原件不改，计划稿内容不代表已完成。
+第一天实际使用 Python 3.15.2、Django 6.1.4、SQLite、原生 JsonResponse；前端 Vue 3/Vite 6/Router/Axios/原生 CSS。两者不一致。**第二天（2026-12-22）实际沿用并验证了 Python 3.15.2、Django 6.1.4、SQLite 与原生 Session/CSRF，不安装计划稿中的 DRF/SimpleJWT 等；现行后端契约见 [第二天统一接口文档](../api-design/第二天统一接口文档.md)。** 本目录及 DOCX 是第一天计划稿，公开副本仅作隐私脱敏和化名，仓外原件不改；计划稿的进度/技术选型不代表实际完成，后续如改计划须由团队正式确认。
