@@ -1,67 +1,89 @@
-/**
- * Axios 实例与统一拦截器（Django 对接预留）。
- *
- * 【待与岑远确认】后端统一响应结构暂按约定：
- *   { code: 0, message: 'success', data: {...} }
- *   code === 0 表示成功；非 0 表示业务错误。
- * 成功时响应拦截器直接返回 data 字段，页面中 `const data = await xxxApi()` 即可拿到业务数据。
- *
- * baseURL 由 .env.development / .env.production 的 VITE_API_BASE_URL 配置，
- * 默认 http://127.0.0.1:8000（端口、接口前缀待确认）。
- */
 import axios from 'axios'
+import { STATIC_DEMO, staticDemoError } from '@/config/runtime'
 
-const service = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000',
-  timeout: 10000
+// 所有业务请求走 Vite 同源代理 /api -> Django，不跨域；登录态由 HttpOnly Session Cookie 携带。
+const SAFE_METHODS = new Set(['get', 'head', 'options', 'trace'])
+const service = axios.create({ baseURL: '', withCredentials: true, timeout: 15000 })
+
+function cookieValue(name) {
+  const prefix = name + '='
+  for (const part of document.cookie.split(';')) {
+    const item = part.trim()
+    if (item.startsWith(prefix)) return decodeURIComponent(item.slice(prefix.length))
+  }
+  return ''
+}
+
+let csrfRequest = null
+// 先取得 CSRF Cookie，再把它放进 X-CSRFToken；匿名访问受保护接口仍由后端返回 401。
+export async function ensureCsrf() {
+  if (STATIC_DEMO) throw staticDemoError()
+  const existing = cookieValue('csrftoken')
+  if (existing) return existing
+  if (!csrfRequest) {
+    csrfRequest = axios.get('/api/v1/auth/csrf/', { withCredentials: true })
+      .then((response) => {
+        const token = cookieValue('csrftoken')
+        if (!token) throw new Error('未能取得 CSRF 凭证，请检查 Django 服务和代理配置')
+        return token
+      })
+      .finally(() => { csrfRequest = null })
+  }
+  return csrfRequest
+}
+
+export function errorText(error) {
+  const details = error?.errors && typeof error.errors === 'object'
+    ? Object.entries(error.errors).map(([field, messages]) => field + ': ' + (Array.isArray(messages) ? messages.join('；') : String(messages))).join('；')
+    : ''
+  const primary = error?.message || '请求失败'
+  if (!details) return primary
+  return details.includes(primary) ? details : primary + '：' + details
+}
+
+function apiError(payload, fallback) {
+  const error = new Error(payload?.message || fallback)
+  error.code = payload?.code
+  error.errors = payload?.errors || {}
+  error.status = payload?.status
+  return error
+}
+
+service.interceptors.request.use(async (config) => {
+  // 静态模式只允许读取本地打包快照（dish.js）；认证、订单和管理绝不发送伪请求。
+  if (STATIC_DEMO) return Promise.reject(staticDemoError())
+  config.headers = config.headers || {}
+  config.headers.Accept = 'application/json'
+  const method = String(config.method || 'get').toLowerCase()
+  if (!SAFE_METHODS.has(method)) config.headers['X-CSRFToken'] = await ensureCsrf()
+  return config
 })
 
-// 请求拦截器：自动携带 JWT Token（登录接口对接后写入 localStorage.waimai_token）
-service.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('waimai_token')
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`
-    }
-    return config
-  },
-  (error) => Promise.reject(error)
-)
-
-// 响应拦截器：统一解包与错误处理
 service.interceptors.response.use(
   (response) => {
-    const res = response.data
-    // 非标准结构（如文件流、纯文本）直接返回
-    if (res === null || typeof res !== 'object' || !('code' in res)) {
-      return res
-    }
-    if (res.code === 0) {
-      return res.data
-    }
-    // TODO(对接 Django)：后续可接入全局消息提示组件；当前仅打印控制台
-    console.error('[API] 业务错误：', res.message || 'Business Error')
-    return Promise.reject(new Error(res.message || 'Business Error'))
+    const payload = response.data
+    if (payload && typeof payload === 'object' && payload.code === 0) return payload.data
+    return Promise.reject(apiError(payload, '后端响应格式不正确'))
   },
   (error) => {
-    const status = error.response?.status
-    if (status === 401) {
-      // Token 失效：清除登录态并跳转登录页（登录页为后续迭代）
-      localStorage.removeItem('waimai_token')
+    if (error?.code === 'STATIC_DEMO') return Promise.reject(error)
+    const response = error.response
+    const payload = response?.data
+    if (response?.status === 401) {
       localStorage.removeItem('waimai_user')
-      if (location.pathname !== '/login') {
-        location.href = '/login?redirect=' + encodeURIComponent(location.pathname)
-      }
-    } else if (status === 403) {
-      console.error('[API] 没有权限访问该资源（403）')
-    } else if (status === 404) {
-      console.error('[API] 请求的资源不存在（404）')
-    } else if (status >= 500) {
-      console.error('[API] 服务器异常，请稍后重试（', status, '）')
-    } else {
-      console.error('[API] 请求失败：', error.response?.data?.message || error.message)
+      localStorage.removeItem('waimai_admin_user')
+      window.dispatchEvent(new Event('takeaway-auth-expired'))
     }
-    return Promise.reject(error)
+    let message = payload?.message
+    if (!message && error.code === 'ECONNABORTED') message = '请求超时，请确认 Django 后端已启动'
+    if (!message && !response) message = '无法连接后端服务，请确认 Django 已在 127.0.0.1:8000 运行'
+    const wrapped = apiError(
+      payload && typeof payload === 'object' ? payload : {},
+      message || (response ? '请求失败（HTTP ' + response.status + '）' : error.message || '请求失败')
+    )
+    if (response?.status && !wrapped.status) wrapped.status = response.status
+    if (response ? !payload?.message : false) wrapped.message = message
+    return Promise.reject(wrapped)
   }
 )
 

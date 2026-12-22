@@ -1,82 +1,103 @@
-/**
- * 菜品 / 分类接口封装。
- *
- * 当前 VITE_USE_MOCK=true 时返回 src/mock/data.js 本地数据；
- * 改为 false 后走 Axios 请求 Django 后端（尚未联调，接口路径为约定占位）。
- *
- * 【TODO / 待与岑远确认】
- * 1. 后端实际端口与接口前缀（当前 baseURL 默认 http://127.0.0.1:8000，路径暂写 /api/...）；
- * 2. 列表响应是否为 { code, message, data: { list, total, page, pageSize } }；
- * 3. 分类、菜品字段名是否与 mock 一致（id / name / price / image / categoryId ...）；
- * 4. 图片字段：mock 用 emoji + 渐变色块占位，后端接入后返回真实图片 URL。
- */
 import http from './request'
-import { mockDishes, mockCategories } from '@/mock/data'
+import { STATIC_DEMO } from '@/config/runtime'
+import staticDemoCatalog from '@/data/staticDemoCatalog.json'
 
-const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true'
+// emoji 与渐变色仅用于没有图片时的界面装饰，由真实名称/ID 派生，不是后端数据或销量等业务指标。
+const COLORS = ['#fff0e6', '#fff6dd', '#ffe9e2', '#eef7e8', '#e8f4ff', '#f3edff']
+export function decorativeEmoji(dish = {}) {
+  const text = String(dish.name || '') + ' ' + String(dish.category_name || dish.categoryName || '')
+  if (/奶茶|茶饮|饮|咖啡|橙汁|果汁/.test(text)) return '🥤'
+  if (/鸡|汉堡|堡/.test(text)) return '🍗'
+  if (/面/.test(text)) return '🍜'
+  if (/饭|盖饭/.test(text)) return '🍛'
+  if (/寿司/.test(text)) return '🍣'
+  if (/披萨|意面/.test(text)) return '🍕'
+  if (/甜|蛋糕|小吃/.test(text)) return '🍰'
+  if (/素|轻食|沙拉/.test(text)) return '🥗'
+  return '🍲'
+}
+export function decorativeColor(id) { return COLORS[(Number(id) || 0) % COLORS.length] }
 
-/** Mock 模式下的本地过滤 / 排序 / 分页（仅用于首页演示，不代表后端逻辑） */
-function filterMockDishes(params = {}) {
-  let list = [...mockDishes]
-  if (params.categoryId) {
-    list = list.filter((d) => d.categoryId === Number(params.categoryId))
-  }
-  if (params.keyword) {
-    const kw = String(params.keyword).trim()
-    list = list.filter(
-      (d) => d.name.includes(kw) || (d.description || '').includes(kw)
-    )
-  }
-  if (params.tag) {
-    list = list.filter((d) => (d.tags || []).includes(params.tag))
-  }
-  if (params.sort === 'sales') {
-    list.sort((a, b) => b.sales - a.sales)
-  } else if (params.sort === 'price_asc') {
-    list.sort((a, b) => a.price - b.price)
-  } else if (params.sort === 'price_desc') {
-    list.sort((a, b) => b.price - a.price)
-  }
-  const page = Number(params.page) || 1
-  const pageSize = Number(params.pageSize) || list.length
-  const start = (page - 1) * pageSize
+export function normalizeDish(dish) {
+  const tagObjects = Array.isArray(dish.tags) ? dish.tags : []
   return {
-    list: list.slice(start, start + pageSize),
-    total: list.length,
-    page,
-    pageSize
+    ...dish,
+    price: dish.price,
+    priceNumber: Number(dish.price),
+    categoryId: dish.category_id ?? null,
+    categoryName: dish.category_name || '未分类',
+    isAvailable: dish.is_available !== false,
+    is_available: dish.is_available !== false,
+    tagIds: tagObjects.map((tag) => tag.id),
+    tags: tagObjects.map((tag) => tag.name),
+    tagObjects,
+    emoji: decorativeEmoji(dish),
+    color: decorativeColor(dish.id)
+  }
+}
+export function normalizeCategory(category) {
+  const id = Number(category.id) || 0
+  return {
+    ...category,
+    id,
+    sort_order: category.sort_order ?? 0,
+    sort: category.sort_order ?? 0,
+    emoji: ['🍱', '🍔', '🍜', '🥤', '🍣', '🍰', '🥗', '🍕'][Math.abs(id) % 8]
   }
 }
 
-/**
- * 菜品列表
- * @param {Object} params categoryId / keyword / tag / sort / page / pageSize
- * TODO(对接 Django): GET /api/dishes/
- */
-export function getDishList(params = {}) {
-  if (USE_MOCK) return Promise.resolve(filterMockDishes(params))
-  return http.get('/api/dishes/', { params })
-}
-
-/**
- * 菜品详情
- * TODO(对接 Django): GET /api/dishes/{id}/
- */
-export function getDishDetail(id) {
-  if (USE_MOCK) {
-    const dish = mockDishes.find((d) => String(d.id) === String(id))
-    return dish
-      ? Promise.resolve(dish)
-      : Promise.reject(new Error('菜品不存在'))
+export async function getDishList(params = {}) {
+  const query = {
+    page: params.page || 1,
+    page_size: params.pageSize || params.page_size || 12
   }
-  return http.get(`/api/dishes/${id}/`)
+  if (params.categoryId || params.category_id) query.category_id = params.categoryId || params.category_id
+  if (params.keyword) query.keyword = params.keyword
+  if (params.tagId || params.tag_id) query.tag_id = params.tagId || params.tag_id
+  if (params.isAvailable === true || params.is_available === true) query.is_available = 'true'
+  if (params.isAvailable === false || params.is_available === false) query.is_available = 'false'
+  if (params.sort) query.sort = params.sort
+  if (STATIC_DEMO) return staticDemoDishList(params)
+  const data = await http.get('/api/v1/dishes/', { params: query })
+  return { list: data.items.map(normalizeDish), total: data.total, page: data.page, pageSize: data.page_size }
 }
 
-/**
- * 菜品分类列表
- * TODO(对接 Django): GET /api/categories/
- */
-export function getCategories() {
-  if (USE_MOCK) return Promise.resolve(mockCategories)
-  return http.get('/api/categories/')
+// GitHub Pages 只能托管静态文件。此函数只筛选随构建发布的本地种子快照，
+// 并在页面顶部明确标记“静态展示”；它不是实时 API 数据，也不写回数据库。
+function staticDemoDishList(params = {}) {
+  const page = Math.max(1, Number(params.page) || 1)
+  const pageSize = Math.max(1, Number(params.pageSize || params.page_size) || 12)
+  const categoryId = params.categoryId ?? params.category_id
+  const tagId = params.tagId ?? params.tag_id
+  const keyword = String(params.keyword || '').trim().toLowerCase()
+  let rows = staticDemoCatalog.dishes.slice()
+  if (params.isAvailable === true || params.is_available === true) rows = rows.filter((dish) => dish.is_available === true)
+  if (params.isAvailable === false || params.is_available === false) rows = rows.filter((dish) => dish.is_available === false)
+  if (categoryId) rows = rows.filter((dish) => Number(dish.category_id) === Number(categoryId))
+  if (tagId) rows = rows.filter((dish) => dish.tags.some((tag) => tag.id === Number(tagId)))
+  if (keyword) rows = rows.filter((dish) => dish.name.toLowerCase().includes(keyword))
+  if (params.sort === 'price_asc') rows.sort((a, b) => Number(a.price) - Number(b.price) || a.id - b.id)
+  if (params.sort === 'price_desc') rows.sort((a, b) => Number(b.price) - Number(a.price) || a.id - b.id)
+  const total = rows.length
+  const start = (page - 1) * pageSize
+  return { list: rows.slice(start, start + pageSize).map(normalizeDish), total, page, pageSize }
+}
+
+export async function getDishDetail(id) {
+  if (STATIC_DEMO) {
+    const raw = staticDemoCatalog.dishes.find((dish) => String(dish.id) === String(id))
+    if (!raw) { const error = new Error('菜品不存在'); error.status = 404; throw error }
+    return normalizeDish(raw)
+  }
+  return normalizeDish(await http.get('/api/v1/dishes/' + encodeURIComponent(id) + '/'))
+}
+export async function getCategories() {
+  if (STATIC_DEMO) return staticDemoCatalog.categories.map(normalizeCategory)
+  const data = await http.get('/api/v1/categories/', { params: { page: 1, page_size: 100 } })
+  return data.items.map(normalizeCategory)
+}
+export async function getTags(params = {}) {
+  if (STATIC_DEMO) return { list: staticDemoCatalog.tags.slice(), total: staticDemoCatalog.tags.length, page: 1, pageSize: params.pageSize || params.page_size || 100 }
+  const data = await http.get('/api/v1/tags/', { params: { page: params.page || 1, page_size: params.pageSize || 100 } })
+  return { list: data.items, total: data.total, page: data.page, pageSize: data.page_size }
 }

@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "kind": "read-only static demo snapshot",
+    "source": "Verified local Django seed_demo database",
+    "note": "GitHub Pages displays this bundled snapshot only; it is not live API data.",
+    "generatedAt": "2026-12-22T14:16:39.589266Z"
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "主食套餐",
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "name": "饮品小食",
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "name": "素食轻食",
+      "sort_order": 3
+    }
+  ],
+  "tags": [
+    {
+      "id": 1,
+      "name": "招牌"
+    },
+    {
+      "id": 2,
+      "name": "素食"
+    },
+    {
+      "id": 3,
+      "name": "新品"
+    }
+  ],
+  "dishes": [
+    {
+      "id": 5,
+      "name": "南瓜小米粥",
+      "price": "6.00",
+      "category_id": 3,
+      "category_name": "素食轻食",
+      "description": "软糯南瓜与小米熬煮的暖胃粥。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-22 12:56:22.319520",
+      "updated_at": "2026-12-22 12:56:22.319527",
+      "tags": [
+        {
+          "id": 2,
+          "name": "素食"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "鲜榨橙汁",
+      "price": "9.90",
+      "category_id": 2,
+      "category_name": "饮品小食",
+      "description": "一杯清甜橙汁。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-22 12:56:22.318857",
+      "updated_at": "2026-12-22 12:56:22.318865",
+      "tags": [
+        {
+          "id": 3,
+          "name": "新品"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "时蔬豆腐饭",
+      "price": "16.50",
+      "category_id": 1,
+      "category_name": "主食套餐",
+      "description": "时蔬与豆腐，清爽少负担。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-22 12:56:22.318136",
+      "updated_at": "2026-12-22 12:56:22.318143",
+      "tags": [
+        {
+          "id": 2,
+          "name": "素食"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "香煎鸡腿饭",
+      "price": "22.00",
+      "category_id": 1,
+      "category_name": "主食套餐",
+      "description": "香煎鸡腿搭配米饭和清爽蔬菜。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-22 12:56:22.317321",
+      "updated_at": "2026-12-22 12:56:22.317333",
+      "tags": [
+        {
+          "id": 1,
+          "name": "招牌"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "番茄牛腩饭",
+      "price": "24.80",
+      "category_id": 1,
+      "category_name": "主食套餐",
+      "description": "番茄慢炖牛腩，配米饭与时蔬。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-22 12:56:22.315554",
+      "updated_at": "2026-12-22 12:56:22.315579",
+      "tags": [
+        {
+          "id": 1,
+          "name": "招牌"
+        }
+      ]
+    }
+  ]
+}

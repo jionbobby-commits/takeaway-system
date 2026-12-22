@@ -78,6 +78,7 @@ class DishPublicAPITestCase(TestCase):
         self.assertEqual(item["category_name"], "热菜")
         self.assertEqual(item["description"], "经典川菜")
         self.assertIs(item["is_available"], True)
+        self.assertEqual(item["tags"], [])
         self.assertEqual(
             set(item),
             {
@@ -89,6 +90,7 @@ class DishPublicAPITestCase(TestCase):
                 "description",
                 "image",
                 "is_available",
+                "tags",
                 "created_at",
                 "updated_at",
             },

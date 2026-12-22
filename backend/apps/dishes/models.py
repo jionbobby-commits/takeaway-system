@@ -15,6 +15,19 @@ class Category(models.Model):
         return self.name
 
 
+class Tag(models.Model):
+    """标签，例如：辣、招牌、素食、新品。一道菜可以有多个标签。"""
+    name = models.CharField('标签名称', max_length=50, unique=True)
+
+    class Meta:
+        verbose_name = '标签'
+        verbose_name_plural = verbose_name
+        ordering = ['id']
+
+    def __str__(self):
+        return self.name
+
+
 class Dish(models.Model):
     """菜品，外卖系统里可被点选的一道菜。"""
     name = models.CharField('菜品名称', max_length=100)
@@ -26,6 +39,12 @@ class Dish(models.Model):
         blank=True,
         related_name='dishes',
         verbose_name='所属分类',
+    )
+    tags = models.ManyToManyField(
+        Tag,
+        blank=True,
+        related_name='dishes',
+        verbose_name='标签',
     )
     description = models.TextField('描述', blank=True, default='')
     image = models.CharField('图片地址', max_length=255, blank=True, default='')

@@ -1,147 +1,192 @@
 # 基于 Python + Django 的外卖点餐系统
 
-> 高校课程设计 · 截至第二天（2026-12-22）的公开工程状态。
+**Python 课程设计 · Django REST API + Vue 3 前后端分离 · 本地全栈可运行**
 
-这是一个面向校园外卖场景的点餐系统课程设计。工程已经具备**可运行的 Django 后端、注册登录、会话与权限控制、菜品/分类查询和管理员维护接口**；前端首页仍是独立的 Vue Mock，订单等核心业务尚未开发。**这不是已经完成或上线的外卖系统。**
+[![Deploy Vue frontend to GitHub Pages](https://github.com/jionbobby-commits/takeaway-system/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/jionbobby-commits/takeaway-system/actions/workflows/deploy-pages.yml)
+<!-- LIVE_BADGE_TO_UPDATE -->
 
-> 公开文档使用团队化名；实际文件名、目录名和链接目标保留原名。第一天资料和归档在 `team-deliverables/` 中保留，供追溯。
+> 面向校园场景的点餐课程项目。它把菜单浏览、注册登录、购物车、服务端计价下单、订单状态流转和后台管理串成了一套可实际运行的系统；**它是课程设计，不是可直接商用的外卖平台**。
 
-## 一、项目用途与背景
+## 🌐 在线演示
 
-- 项目名称：基于 Python + Django 的外卖点餐系统。
-- 用途：作为高校课程设计，按需求分析、数据与接口设计、前后端实现、测试验收、文档答辩完成课程项目。
-- 当前阶段：第二天后端基础能力。主后端入口只有 `backend/`；成员第一天的独立工程仅作归档参考，不是运行入口。
-- 本地优先：校园网此前不能稳定访问 GitHub；本地开发与测试不依赖部署。公开仓库：<https://github.com/jionbobby-commits/takeaway-system>。
+**在线地址：<!-- URL_TO_UPDATE_AFTER_DEPLOYMENT -->**
 
-## 二、团队成员与职责
+GitHub Pages 托管的是本仓库前端的 **只读静态展示模式**：构建时读取从干净种子库导出的 5 道菜、3 个分类、3 个标签；浏览器中可体验首页、分类/搜索/排序、菜品详情和本机预览购物车。页面顶部始终显示“只读静态展示”，不会伪装成在线后端。
 
-| 公开化名 | 角色 | 负责范围 |
+| 能力 | GitHub Pages 在线演示 | 本地完整模式 |
 | --- | --- | --- |
-| 岑远 | 项目负责人、后端架构与数据库 | 主工程、认证与权限、统一响应、整合评审、文档 |
-| 祁宁 | 后端开发 | 菜品/分类模型、查询与业务接口、标签与菜品扩展 |
-| 阮清 | 项目文档 | 需求与计划、测试文档、验收记录、版本说明 |
-| 裴安 | 前端开发 | Vue 页面、请求适配、购物车、前后端联调 |
+| 首页、菜单、分类、标签、搜索与排序 | ✅ 静态快照 | ✅ Django + SQLite 实时数据 |
+| 菜品详情、本机预览购物车 | ✅ 仅浏览器本地 | ✅ 浏览器本地购物车 |
+| 注册、登录、退出、`/me` | ❌ 无线上 Django，表单禁用 | ✅ Session + CSRF + PBKDF2 |
+| 提交订单、查看/取消订单、确认收货 | ❌ 不可下单 | ✅ 后端 Decimal 重算 + 快照 + 订单归属 |
+| 管理后台、菜品/分类/标签/订单/用户管理 | ❌ 不开放线上后台 | ✅ 管理员登录与真实 CRUD |
 
-## 三、技术栈：计划与实际
+**线上没有公开 Django 后端，因此不收集线上账号、订单或个人数据。** 免费后端评估见 [docs/GITHUB_DEPLOYMENT_REPORT.md](docs/GITHUB_DEPLOYMENT_REPORT.md)。本地完整模式仍用 SQLite、Django 开发服务器和 Vite，仅适合学习、演示与验收。
 
-| 范围 | 计划稿中的设想 | 当前仓库已核实的实际实现 |
-| --- | --- | --- |
-| Python / Django | Python 3.11、Django 4.2 LTS、DRF、SimpleJWT | Python 3.15.2、Django 6.1.4；原生 Django 视图、`JsonResponse`、内置认证与 Session，无 DRF/JWT |
-| 数据库 | MySQL 8.0 | SQLite；实际迁移 `auth`、`sessions`、`dishes.0001_initial` 等；未引入 MySQL |
-| 后端依赖 | 较多扩展 | 仅 `Django`、`asgiref`、`sqlparse`、`tzdata` 四项，见 [requirements.txt](backend/requirements.txt) |
-| 前端 | Vue 3、Vite、Router、Pinia、Axios、Element Plus | 仓库已有 Vue 3、Vite 6、Vue Router、Axios、原生 CSS；没有 Pinia/Element Plus。首页继续使用本地 Mock，未接入后端 |
-| 前端运行环境 | Node 20 | 作者曾在自己的 Node v22 环境自测；**本次 Windows 环境未找到 node/npm，前端未由本机复跑** |
-| 其它 | — | 未使用 Redis、Docker、CORS 扩展、第三方认证扩展；没有生产部署 |
+## 📷 界面预览（本地完整模式真实运行截图）
 
-计划稿保存在 `team-deliverables/` 与 `docs/requirements/` 入口中，属于计划，不等于已实现。
+所有图片均来自实际启动的 Django + Vite 项目。页面顶部的数据与测试记录对应当前最终整合版本；公开文档使用团队化名。
 
-## 四、截至第二天的真实进度
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/GitHub项目配图/01-home.png" width="420" alt="系统首页"><br><sub>首页 · 实时菜单</sub></td>
+    <td align="center"><img src="screenshots/GitHub项目配图/02-menu.png" width="420" alt="菜品列表"><br><sub>菜品列表 · 筛选与排序</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/GitHub项目配图/03-dish-detail.png" width="420" alt="菜品详情"><br><sub>菜品详情 · 分类/标签/价格</sub></td>
+    <td align="center"><img src="screenshots/GitHub项目配图/04-cart.png" width="420" alt="购物车"><br><sub>购物车 · 数量与参考合计</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/GitHub项目配图/05-register.png" width="420" alt="用户注册"><br><sub>普通用户注册</sub></td>
+    <td align="center"><img src="screenshots/GitHub项目配图/06-user-center.png" width="420" alt="个人中心"><br><sub>个人中心 · 真实 Session</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/GitHub项目配图/07-order-created.png" width="420" alt="下单成功订单详情"><br><sub>下单成功 · 后端计价与快照</sub></td>
+    <td align="center"><img src="screenshots/GitHub项目配图/08-admin-dashboard.png" width="420" alt="管理后台总览"><br><sub>管理后台 · 实时统计</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/GitHub项目配图/09-admin-dishes.png" width="420" alt="菜品管理"><br><sub>菜品管理 · CRUD</sub></td>
+    <td align="center"><img src="screenshots/GitHub项目配图/10-admin-categories.png" width="420" alt="分类管理"><br><sub>分类管理 · 编辑成功</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/GitHub项目配图/11-admin-tags.png" width="420" alt="标签管理"><br><sub>标签管理 · 真实多对多</sub></td>
+    <td align="center"><img src="screenshots/GitHub项目配图/12-admin-orders.png" width="420" alt="订单管理"><br><sub>订单管理 · 状态动作</sub></td>
+  </tr>
+</table>
 
-### 已完成并有实际证据
+## ✨ 项目做什么
 
-- **认证**：`POST /api/v1/auth/register/`、`POST /api/v1/auth/login/`、`POST /api/v1/auth/logout/`、`GET /api/v1/auth/me/` 与 `GET /api/v1/auth/csrf/`。使用 Django 内置 User 和 PBKDF2 密码哈希；注册不会自动登录，也不会接受客户端注入的管理员标志。
-- **会话与 CSRF**：登录建立 Session；退出后旧 Session Cookie 重放失败；认证写请求受 CSRF 保护，缺失/错误返回统一 JSON 403/40301。
-- **权限**：公开只读菜品与分类无需登录；未登录访问管理接口 401，普通用户 403，只有启用中的 `is_staff` 或 `is_superuser` 才是管理员；管理员写操作仍要 CSRF。
-- **菜品与分类整合**：祁宁的 `Category`、`Dish` 模型和 `0001_initial` 已进入主工程 `backend/apps/dishes/`；未改领域字段。公开查询支持分页、分类/名称关键字/可售状态筛选、价格排序；管理员可查、增、改、删分类与菜品并做字段校验。
-- **统一 API**：业务路径 `/api/v1/`、snake_case 字段、金额两位小数字符串、UTC `Z` 时间、统一成功/错误结构与 JSON 404/405/500；`/api/health/` 保留第一天的裸 JSON 例外。
-- **安全配置**：`SECRET_KEY` 只从环境变量读取；`DEBUG` 默认关闭，只有显式设置 `DJANGO_DEBUG=true` 才开启；`db.sqlite3`、`.venv/`、缓存、日志、`.env` 不入库。
-- **实际验证**：模型/视图自动测试 41 项全部通过；对真实启动的 `127.0.0.1:8000` 通过 TCP 做了 106 项 HTTP 断言（86 个请求）全部通过；另做了真实迁移、密码哈希/角色标志核对与清理。详见 [第二天测试记录](docs/testing/第二天测试记录.md)。
+- **游客**：浏览首页、菜单、菜品详情；按分类/标签/关键词筛选，按默认规则或价格排序；把菜品加入浏览器本地购物车。
+- **普通用户**：注册、登录、保持会话、查看个人中心；登录后把购物车提交为订单；只查看本人的订单；取消待接单订单，或在配送中确认收货。
+- **管理员**：独立登录入口；数据总览；菜品新增/编辑/上下架/删除及多标签；分类、标签、订单、用户管理；后台按钮对应真实 API。
+- **关键业务约束**：价格与金额用 Decimal；下单只接受菜品 ID、数量和收货信息，服务端按当前价格重算并保存名称/单价/小计快照；订单归属与管理员权限由后端判断；CSRF、事务和订单状态机均由后端控制。
 
-### 尚未完成或尚未验证
+## 🧱 技术栈（已实际使用）
 
-- **订单、订单项、订单状态流转、幂等下单、评论、支付、退款、配送、库存/销量等业务尚未实现**；[订单模型评审](docs/database/第二天订单模型评审.md) 只是下一步设计建议，没有生成 `apps.orders`、没有订单迁移。
-- **标签（Tag）尚未实现**：当前只有分类 `Category`，没有标签模型、标签筛选或标签管理接口，也没有在此之前声称已有标签被升级。
-- 前端仍是 Mock：使用旧路径/旧字段，不是已联调；Windows 当前无 Node/npm，无浏览器端 E2E 证据。
-- 没有限流、登录失败锁定、找回密码、邮箱验证、第三方登录、审计日志、生产 HTTPS/密钥轮换和容量测试；当前只是本地课程设计后端。
-- 第二天分支尚未合并进 `main`；`main` 保留第一天和化名修订的历史基线，合并/验收由用户决定。
-- 没有团队正式验收，也不声称已部署上线。
+| 层 | 技术与版本 |
+| --- | --- |
+| 后端 | Python 3.15.2、Django 6.1.4；原生 HttpRequest/JsonResponse、URL 路由、ORM、迁移、测试 |
+| 认证与安全 | Django 内置 User、PBKDF2 密码哈希、HttpOnly Session Cookie、CSRF；环境变量注入 SECRET_KEY，DEBUG 默认关闭 |
+| 数据库 | SQLite；应用 accounts、dishes、orders；迁移由 Django 管理 |
+| 前端 | Vue 3.5.48、Vue Router 4.6.5、Axios 1.22.0、Vite 6.4.6、@vitejs/plugin-vue 5.2.4、原生 CSS |
+| 部署演示 | GitHub Pages 只读静态前端；GitHub Actions Node 20 执行 npm ci 与 Vite build 后上传 Pages 产物 |
+| 依赖 | 后端仅 Django 及传递依赖（asgiref、sqlparse、tzdata）；前端依赖与锁文件见 package.json / package-lock.json |
 
-## 五、目录结构（主要文件）
+计划稿中的 MySQL、DRF、SimpleJWT、Redis、Docker、真实支付等**没有**采用或实现。
+
+## 🗂 目录结构
 
 ```text
 takeaway-system/
-├── README.md
-├── .gitignore                  # 忽略虚拟环境、SQLite、缓存、日志、真实环境密钥等
-├── backend/
-│   ├── manage.py
-│   ├── requirements.txt        # 4 个固定版本依赖；无 DRF/JWT
-│   ├── .venv/                  # 本地虚拟环境（已创建，Git 忽略）
-│   ├── db.sqlite3              # 本地已迁移数据库（Git 忽略；不含测试账号）
-│   ├── takeaway_backend/       # settings、路由、统一响应/异常/CSRF/认证权限助手
-│   └── apps/
-│       ├── accounts/           # 注册、登录、退出、me、csrf；17 项测试
-│       └── dishes/             # 第一日菜品模型和迁移 + 公开查询/管理 CRUD；24 项测试
-├── frontend/                   # 裴安 Vue 3 + Vite 首页 Mock（未改造、未联调）
-├── docs/
-│   ├── api-design/第二天统一接口文档.md
-│   ├── database/第二天订单模型评审.md
-│   ├── testing/第二天测试记录.md
-│   ├── 第二天交付总结与第三天建议.md
-│   └── ...                     # 第一天协作规范、需求入口、历史报告
-├── database/                   # 第一天演示 fixture 与数据说明
-├── team-deliverables/          # 第一日成员归档（只读参考；不当作运行入口）
-└── day1-summary.md             # 第一日成果索引
+├── backend/                    # Django 工程（唯一后端入口）
+│   ├── apps/accounts/         # 注册/登录/退出/me/CSRF、用户管理、统计
+│   ├── apps/dishes/           # 分类、标签、菜品、管理 CRUD、seed_demo
+│   ├── apps/orders/           # 订单/明细、服务端计价、状态机
+│   ├── takeaway_backend/      # settings、urls、统一响应/异常处理
+│   └── requirements.txt
+├── frontend/                   # Vue 3 用户端 + 管理后台
+│   ├── src/api、composables、layouts、views、styles、config
+│   ├── package.json / package-lock.json
+│   └── vite.config.js          # 本地 /api 代理；生产静态展示构建判定
+├── docs/                       # 架构、API 契约、课程材料、部署报告
+├── screenshots/GitHub项目配图/ # README 实际运行配图
+├── scripts/http_smoke_test.py  # 标准库 HTTP 验收脚本
+├── database/                   # 第一天演示 fixture / 数据说明（不是数据库副本）
+├── .github/workflows/deploy-pages.yml
+├── README.md / CHANGELOG.md / KNOWN_ISSUES.md
+└── requirements.txt            # 根依赖入口
 ```
 
-公开仓库不包含虚拟环境、数据库、缓存或密钥。上面的 `backend/.venv/` 和 `backend/db.sqlite3` 是本次在本机实际创建/迁移的本地开发文件，已被忽略，不会提交。
+被忽略且不提交：`.venv/`、`node_modules/`、`dist/`、`__pycache__/`、`db.sqlite3`、日志、真实环境变量、密钥/Tokens。仓库不包含真实用户数据或可用管理员密码。
 
-## 六、手动启动（已在本机验证的步骤）
+## 🚀 本地完整运行
 
-### 1. 进入后端目录
+### 1. 后端（终端 A）
 
-```powershell
-cd takeaway-system\backend
-```
-
-本机第二天已创建 `backend/.venv` 并安装四项依赖，通常可跳过首次安装。若换电脑或重新克隆，先在 `backend` 中执行：
+需要 Python。本机实测版本为 3.15.2；建议在 `backend` 中使用独立虚拟环境。
 
 ```powershell
+cd backend
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+..venvScriptspython.exe -m pip install -r requirements.txt
+$env:DJANGO_SECRET_KEY = [guid]::NewGuid().ToString("N")   # 仅当前终端，临时本地值；勿写入仓库
+..venvScriptspython.exe manage.py migrate
+..venvScriptspython.exe manage.py seed_demo
+..venvScriptspython.exe manage.py createsuperuser      # 可选，按提示创建自己的本地管理员
+..venvScriptspython.exe manage.py runserver 127.0.0.1:8000
 ```
 
-若默认软件源网络慢，可使用 `-i https://pypi.tuna.tsinghua.edu.cn/simple`；不要为此安装额外依赖。
+- `seed_demo` 是幂等命令：首次写入 5 菜/3 分类/3 标签，不创建任何用户。
+- 每个新终端都需重新设置临时 `DJANGO_SECRET_KEY`；缺失时应用会明确报错而不会使用仓库内密钥。
+- 健康检查：<http://127.0.0.1:8000/api/health/> → HTTP 200，`{"status":"ok","message":"Takeaway System Backend Running"}`。
 
-### 2. 为新终端设置随机的开发密钥
+### 2. 前端（终端 B）
+
+需要 Node.js 与 npm。本机实际以 Node v24.22.3 使用相同 Vite 源码构建；CI 线上使用 Node 20 执行 `npm ci`。
 
 ```powershell
-$env:DJANGO_SECRET_KEY = [guid]::NewGuid().ToString("N")
+cd frontend
+npm ci
+npm run dev
 ```
 
-每个新开 PowerShell 都要设置。该随机值仅存在当前终端环境中，不要复制进 README、`.env` 公共副本或聊天记录。缺少它时 Django 会直接给出中文错误，避免悄悄使用公开密钥。
+访问 <http://127.0.0.1:5173>。开发/预览服务器把同源 `/api` 代理到 `http://127.0.0.1:8000`。管理入口：<http://127.0.0.1:5173/admin/login>。请使用通过 `createsuperuser` 在本机创建的管理员，文档与脚本不提供真实可用密码。
 
-### 3. 应用数据库迁移并启动
+### 3. 构建与静态展示模式
 
 ```powershell
-.\.venv\Scripts\python.exe manage.py migrate
-.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+cd frontend
+npm run build                         # 默认走真实 /api，与本地后端联调
+npm run preview                       # 预览本地生产构建
 ```
 
-浏览器或 HTTP 客户端打开：<http://127.0.0.1:8000/api/health/>。应得到 HTTP 200、`application/json` 和：
+GitHub Actions 使用以下环境构建只读展示：`VITE_STATIC_DEMO=true`、`VITE_BASE_PATH=/takeaway-system/`、`VITE_ROUTER_MODE=hash`。此模式不发送 API 请求，输入与登录/后台入口被禁用，购物车只写入/读取浏览器 `localStorage` 并明确“不可下单”；它不会改变本地默认模式。
 
-```json
-{"status":"ok","message":"Takeaway System Backend Running"}
-```
+## 🔐 API 与数据规则
 
-健康检查保持第一天格式（没有 `code/data` 包装）。业务只读接口可试：<http://127.0.0.1:8000/api/v1/dishes/>（空库返回 `data.items=[]`）和 <http://127.0.0.1:8000/api/v1/categories/>。停止服务按 `Ctrl+C`。
+- 统一业务前缀 `/api/v1/`；成功 `{"code":0,"message":"ok","data":...}`，失败 `{"code":...,"message":...,"errors":...}`；`/api/health/` 保留第一天裸 JSON 格式。
+- 认证：`/api/v1/auth/csrf/`、`register/`、`login/`、`logout/`、`me/`。写请求需 `X-CSRFToken` 并由 Vite/Axios 自动处理；密码哈希保存，浏览器不保存密码或 Token。
+- 目录：公开 GET `/api/v1/dishes/`、`/dishes/<id>/`、`/categories/`、`/tags/`；管理写接口在 `/api/v1/admin/`，服务端验活跃 staff/superuser。
+- 订单：`/api/v1/orders/`（当前用户）、`/<id>/cancel/`、`/<id>/confirm/`；管理员订单动作 `/api/v1/admin/orders/<id>/accept|deliver|complete|cancel/`。
+- 实际订单状态只有 `pending → accepted → delivering → completed`，`pending` 或管理员可按规定取消为 `cancelled`。不存在“待支付/已支付”或真实支付/退款。
 
-### 4. 管理员账号
+完整字段、参数、返回与错误码见 [docs/API_CONTRACT.md](docs/API_CONTRACT.md)；架构决策见 [docs/TECHNICAL_DECISIONS.md](docs/TECHNICAL_DECISIONS.md) 与 [docs/FINAL_ARCHITECTURE.md](docs/FINAL_ARCHITECTURE.md)。
 
-仓库不包含任何默认账号、密码、Token 或真实用户。注册接口只能创建普通用户；需要管理员时由本机管理员初始化（例如内置命令 `createsuperuser`，按提示输入自己的用户名和密码）。管理员登录后使用 `/api/v1/admin/` 写接口。完整的接口、Session 与 CSRF 流程见 [第二天统一接口文档](docs/api-design/第二天统一接口文档.md)。
+## ✅ 验证结果（2026-12-22 实际执行）
 
-前端仍为 Mock，本机没有 Node/npm，不能把 `npm run dev` 写成今天已实测。此前的作者自测记录只说明归档页面当时可运行；接入后端前必须由裴安在可用的 Node 环境重新安装/构建并实际联调。
+| 检查 | 实际结果 |
+| --- | --- |
+| `manage.py check` / `makemigrations --check --dry-run` / `pip check` | 退出码 0；无问题、无迁移漂移、无破损依赖 |
+| Django 自动测试 `accounts + dishes + orders` | **85 项，OK，22.598s**（accounts 27、dishes 37、orders 21） |
+| 真实 HTTP 验收 `scripts/http_smoke_test.py` | **139 PASS / 0 FAIL**，退出码 0；认证/CSRF/权限/目录/服务端计价/快照/归属/订单状态机 |
+| Vite 生产构建 | 122 modules transformed，exit 0；本地真实 API 模式与静态只读模式分别验证 |
+| 真实 Chrome 流程 | 首页→列表→详情→购物车→注册→登录→下单→管理员接单/配送/完成→用户看到已完成；普通用户被后台拒绝；分类/标签/菜品实际新增编辑成功 |
+| GitHub Pages 线上验收 | 见 [docs/GITHUB_DEPLOYMENT_REPORT.md](docs/GITHUB_DEPLOYMENT_REPORT.md)（部署地址、Actions 结果、线上浏览器实测与能力边界） |
 
-## 七、关键文档与证据
+自动化测试与本地浏览器验收不能替代生产环境安全、并发、压测或真实支付认证；本项目未对这些作出通过声明。
 
-- [第二天统一接口文档](docs/api-design/第二天统一接口文档.md)：已实现端点、请求/响应字段、错误码、Cookie/CSRF、权限矩阵和前端待改项。
-- [第二天测试记录](docs/testing/第二天测试记录.md)：区分静态检查、Django 自动测试、真实 TCP HTTP 验收和尚未覆盖的范围。
-- [第二天订单模型评审](docs/database/第二天订单模型评审.md)：基于计划稿的领域模型/状态机/权限/快照/幂等建议，全部是提案，不改当前模型。
-- [第二天交付总结与第三天建议](docs/第二天交付总结与第三天建议.md)：按角色安排、验收标准、未完成与下一步学习路线。
-- [docs 索引](docs/README.md)、[第一天成果索引](day1-summary.md)：旧方案和归档均标明历史性质。
+## ⚠️ 已知限制
 
-## 八、安全与协作提醒
+- 不含真实支付/退款/发票/库存/销量/优惠券/评论评分/地址簿/图片上传/邮件或短信验证/审计日志/限流。
+- 没有服务端幂等键；重复点击或网络重试可能生成两笔合法订单，前端禁点不是幂等保证。
+- SQLite + Django 开发服务器 + Vite 仅适合本地课程演示，不是生产部署方案；线上 GitHub Pages 不连接 Django，不能注册、下单或管理。
+- 免费第三方后端未实际部署：账号/付款方式与持久化限制见部署报告。线上演示只含种子快照，不是实时数据库。
 
-- 不提交 `DATABASE` 文件、`.venv`、`node_modules`、`__pycache__`、日志、编辑器缓存、`.env` 或真实凭据；保留 `requirements.txt` 与前端锁文件。
-- 公开文档正文和历史不写实名；真实文件名、目录按要求保留，不在正文重复原姓名。
-- API 写操作必须经过 CSRF；管理员权限必须在服务端检查，不能靠隐藏按钮。前端仅把 `code=0` 当业务成功，不能只看 HTTP 200。
-- 这是 SQLite + Django 开发服务器的课程项目基线，不是生产加固方案。
+## 📚 项目文档
+
+- [课程材料与文档索引](docs/README.md)
+- [GitHub 更新说明](docs/GITHUB_UPDATE_NOTES.md)：相对此前 GitHub 项目的功能、模型、接口与文件变化
+- [GitHub Desktop 上传指南](docs/GITHUB_DESKTOP_UPLOAD_GUIDE.md)：面向后续维护者的图形界面流程（本次自动部署不依赖手工操作）
+- [GitHub 部署与验收报告](docs/GITHUB_DEPLOYMENT_REPORT.md)：Pages 实际地址、运行结果、免费 Django 后端评估与限制
+- [CHANGELOG.md](CHANGELOG.md) · [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
+
+## 👥 团队与分工（公开化名）
+
+| 成员（公开化名） | 职责 |
+| --- | --- |
+| 岑远 | 项目负责人：架构、数据库与订单模型、认证权限、统一 API、整合与验收 |
+| 祁宁 | 后端开发：菜品、分类、标签模型与接口 |
+| 裴安 | 前端开发：Vue 3 用户端与后台管理页面、交互与样式原型 |
+| 阮清 | 项目文档：需求、测试用例、会议与进度、课程材料整理 |
+
+本仓库用于课程学习。原始组员交付与历史已保留在 Git 历史/归档中；公开正文采用化名。

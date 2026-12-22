@@ -56,10 +56,32 @@ export function useCart() {
     persist()
   }
 
+  /** 修改某菜品数量（Day3 购物车页使用）；数量 <= 0 时移除该条目 */
+  function updateQuantity(dishId, quantity) {
+    const found = state.items.find((item) => item.dishId === dishId)
+    if (!found) return
+    const next = Number(quantity)
+    if (!Number.isFinite(next) || next <= 0) {
+      removeItem(dishId)
+      return
+    }
+    found.quantity = Math.min(99, Math.floor(next))
+    persist()
+  }
+
+  /** 删除购物车中的某一道菜（Day3 购物车页使用） */
+  function removeItem(dishId) {
+    const index = state.items.findIndex((item) => item.dishId === dishId)
+    if (index !== -1) {
+      state.items.splice(index, 1)
+      persist()
+    }
+  }
+
   function clearCart() {
     state.items.splice(0, state.items.length)
     persist()
   }
 
-  return { state, totalCount, totalPrice, addItem, clearCart }
+  return { state, totalCount, totalPrice, addItem, updateQuantity, removeItem, clearCart }
 }

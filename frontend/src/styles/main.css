@@ -582,3 +582,52 @@ img {
     font-size: 48px;
   }
 }
+
+/* ===== GitHub Pages 只读静态展示：全站提示与禁用态（仅 VITE_STATIC_DEMO=true） ===== */
+.static-demo-banner {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  padding: 8px 20px;
+  background: #fff3d6;
+  border-bottom: 1px solid #efc769;
+  color: #613c08;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.static-demo-banner strong {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: #9a5800;
+  color: #fff;
+  font-size: 13px;
+}
+.static-demo-notice {
+  margin: 0 0 14px;
+  padding: 11px 13px;
+  border: 1px solid #efc769;
+  border-radius: 10px;
+  background: #fff8e7;
+  color: #70470a;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.nav-static-badge {
+  color: #8a5100;
+  background: #fff3d6;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.cart-checkout-btn:disabled {
+  background: #aeb7c0;
+  cursor: not-allowed;
+}
+@media (max-width: 700px) {
+  .static-demo-banner { font-size: 12px; padding: 7px 12px; }
+  .static-demo-banner strong { margin-right: 4px; }
+}

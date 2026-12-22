@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "外卖点餐系统前端（Vue3 + Vite + Vue Router + Axios，首页初版）",
+  "description": "外卖点餐系统前端（Vue 3 + Vite + Vue Router + Axios，Django Session + CSRF 真实 API）",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

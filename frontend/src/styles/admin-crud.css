@@ -1,0 +1,354 @@
+/* ============================================================
+ * 后台 CRUD 样式（Day3）：菜品 / 分类 / 标签 / 订单 / 用户管理
+ * 复用 admin.css 的 .admin-btn-* / .stat-card / .modal-* 等全局类
+ * ============================================================ */
+
+.crud-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.crud-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.crud-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.crud-toolbar-tip {
+  font-size: 13px;
+  color: var(--text-3);
+}
+.crud-search,
+.crud-select {
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+}
+.crud-search {
+  min-width: 220px;
+}
+.crud-search:focus,
+.crud-select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(255, 91, 41, 0.12);
+}
+
+.crud-msg {
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.crud-msg.success {
+  background: #ecfdf3;
+  color: #067647;
+  border: 1px solid #abefc6;
+}
+.crud-msg.error {
+  background: #fef3f2;
+  color: #b42318;
+  border: 1px solid #fecdca;
+}
+
+.crud-table-wrap {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+.crud-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 720px;
+}
+.crud-table th {
+  text-align: left;
+  padding: 13px 16px;
+  background: #fafbfc;
+  color: var(--text-2);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+.crud-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--text);
+}
+.crud-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.crud-table tbody tr:hover {
+  background: #fffaf7;
+}
+.crud-empty {
+  text-align: center;
+  color: var(--text-3);
+  padding: 44px 16px !important;
+}
+
+.crud-dish-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.crud-dish-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.crud-cat-thumb {
+  background: var(--primary-soft) !important;
+}
+.crud-dish-name {
+  font-weight: 600;
+}
+.crud-dish-desc {
+  font-size: 12px;
+  color: var(--text-3);
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+.crud-price {
+  color: var(--primary);
+  font-weight: 700;
+}
+.crud-price-old {
+  color: var(--text-3);
+  font-size: 12px;
+  text-decoration: line-through;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.st-on {
+  background: #ecfdf3;
+  color: #067647;
+}
+.st-off {
+  background: #f2f4f7;
+  color: #475467;
+}
+
+.crud-row-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn-sm {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 12.5px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.btn-sm:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+/* admin.css defines orange primary buttons, but generic .btn-sm is loaded later.
+   Keep compact primary actions (order search/accept) visible with orange/white. */
+.admin-btn-primary.btn-sm {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+.admin-btn-primary.btn-sm:hover {
+  border-color: var(--primary-dark);
+  background: var(--primary-dark);
+  color: #fff;
+}
+.admin-btn-primary.btn-sm:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-edit {
+  color: #175cd3;
+}
+.btn-edit:hover {
+  border-color: #175cd3;
+  color: #175cd3;
+}
+.btn-toggle {
+  color: #b54708;
+}
+.btn-toggle:hover {
+  border-color: #b54708;
+  color: #b54708;
+}
+.btn-delete {
+  color: #b42318;
+}
+.btn-delete:hover {
+  border-color: #b42318;
+  color: #b42318;
+}
+
+.crud-mock-note {
+  font-size: 12.5px;
+  color: var(--text-3);
+  line-height: 1.7;
+  margin: 2px 4px 0;
+}
+
+/* 弹窗表单 */
+.crud-modal {
+  max-width: 640px;
+}
+.crud-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+.crud-field-full {
+  grid-column: 1 / -1;
+}
+.crud-checks {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 18px;
+  padding-top: 22px;
+}
+.crud-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+}
+.crud-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+/* 标签颜色 */
+.tag-pill {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.color-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+.color-hex {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.color-swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.color-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--border);
+  cursor: pointer;
+  padding: 0;
+}
+.color-swatch.active {
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.color-custom {
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* 订单管理 */
+.admin-order-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.crud-status-select {
+  height: 32px;
+  font-size: 12.5px;
+  min-width: 104px;
+}
+.order-no-cell {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.order-detail-row td {
+  background: #fafbfc;
+}
+.order-expand {
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.order-expand-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+.order-expand-address {
+  font-size: 13px;
+  color: var(--text-3);
+  margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .crud-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-order-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
