@@ -1,25 +1,16 @@
-"""
-URL configuration for takeaway_backend project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.1/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path, re_path
 
 from . import views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('api/health/', views.health, name='health'),
+    path("admin/", admin.site.urls),
+    path("api/health/", views.health, name="health"),
+    path("api/v1/auth/", include("apps.accounts.urls")),
+    path("api/v1/", include("apps.dishes.urls")),
+    # 兜底必须最后：明确路由优先，未命中的 API 在开发/生产都返回 JSON 404。
+    re_path(r"^api/", views.api_route_not_found),
 ]
+
+handler404 = "takeaway_backend.views.api_not_found"
+handler500 = "takeaway_backend.views.api_server_error"
