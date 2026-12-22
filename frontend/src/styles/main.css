@@ -631,3 +631,16 @@ img {
   .static-demo-banner { font-size: 12px; padding: 7px 12px; }
   .static-demo-banner strong { margin-right: 4px; }
 }
+
+/* 小屏手机导航：保留品牌标志、搜索、账号入口与购物车，避免横向溢出 */
+@media (max-width: 480px) {
+  .nav-inner { gap: 8px; padding: 0 10px; }
+  .brand-logo { width: 32px; height: 32px; }
+  .brand-name { display: none; }
+  .search-box { min-width: 0; padding: 0 10px; gap: 6px; }
+  .nav-user-area { gap: 4px; }
+  .nav-user-area .nav-link { padding: 6px 8px; font-size: 12px; }
+  .nav-static-badge { display: none; }
+  .nav-user-name { max-width: 68px; }
+  .cart-entry { width: 36px; height: 36px; }
+}
