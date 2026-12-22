@@ -20,6 +20,13 @@
 - Django 自动化测试 85 项通过；真实 HTTP 冒烟 139 项断言通过；Vite 生产构建通过；Chrome 真实本地流程和线上静态流程分别验收；
 - 演示数据通过幂等 seed_demo 重建；临时账号、测试订单、数据库、虚拟环境、缓存、密钥不提交。
 
+### 实际上线与移动端复验（2026-12-22 晚）
+
+- GitHub Pages 实际公开地址：https://jionbobby-commits.github.io/takeaway-system/ 。首轮整合提交 `55896ae3`（Actions run 51082577597）与移动端修复 `32258d6c`（run 51083604886）均实际 build + deploy 成功。
+- 线上是只读静态展示：菜单来自构建时干净种子快照，可筛选/排序/搜索/详情/本机购物车预览；没有线上 Django，账号、订单与后台禁用并标注。完整功能仍在本地。
+- 真实 Chrome 发现 390×844 下导航横向溢出（scrollWidth 463）；补充 ≤480px CSS 规则后重建、部署并绕缓存复测，viewport/scrollWidth 均 390、0 个越界元素。默认本地模式也重新构建并连接 Django API 复核。
+- 后续仅文档同步提交不改运行源码；公开范围、两次 Actions、线上截图与免费后端评估见 [部署报告](docs/GITHUB_DEPLOYMENT_REPORT.md)。
+
 ### 相对此前 Day 1/Day 2 仓库
 
 - 新增 orders 应用、订单模型/迁移/状态机、用户管理、标签模型/迁移/接口、完整前端页面与后台；

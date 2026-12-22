@@ -1,0 +1,132 @@
+{
+  "verifiedAt": "2026-12-22T14:37:47.610Z",
+  "publicUrl": "https://jionbobby-commits.github.io/takeaway-system/",
+  "repository": "https://github.com/jionbobby-commits/takeaway-system",
+  "defaultBranch": "main",
+  "testedFrontendCommit": "32258d6c2aa3e770d22859795a7be28934a5ca96",
+  "priorIntegrationCommit": "55896ae3e63b233b1026e1bcd1040a69a133500d",
+  "actionsRuns": [
+    {
+      "id": 51082577597,
+      "headSha": "55896ae3e63b233b1026e1bcd1040a69a133500d",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/jionbobby-commits/takeaway-system/actions/runs/51082577597"
+    },
+    {
+      "id": 51083604886,
+      "headSha": "32258d6c2aa3e770d22859795a7be28934a5ca96",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/jionbobby-commits/takeaway-system/actions/runs/51083604886"
+    }
+  ],
+  "finalProductionAssets": [
+    "/takeaway-system/assets/index-Bgfr_CyL.js",
+    "/takeaway-system/assets/index-1SvLrch8.css"
+  ],
+  "browserChecks": {
+    "releaseSha": "32258d6c2aa3e770d22859795a7be28934a5ca96",
+    "runId": 51083604886,
+    "home": {
+      "url": "https://jionbobby-commits.github.io/takeaway-system/#/",
+      "title": "首页 - 外卖点餐系统",
+      "cards": [
+        "南瓜小米粥",
+        "鲜榨橙汁",
+        "时蔬豆腐饭",
+        "香煎鸡腿饭",
+        "番茄牛腩饭"
+      ],
+      "assets": [
+        "https://jionbobby-commits.github.io/takeaway-system/",
+        "https://jionbobby-commits.github.io/takeaway-system/assets/index-1SvLrch8.css",
+        "https://jionbobby-commits.github.io/takeaway-system/assets/index-Bgfr_CyL.js",
+        "https://jionbobby-commits.github.io/takeaway-system/images/logo.svg",
+        "https://jionbobby-commits.github.io/takeaway-system/images/logo.svg"
+      ]
+    },
+    "drink": [
+      "鲜榨橙汁"
+    ],
+    "priceDesc": [
+      "番茄牛腩饭",
+      "香煎鸡腿饭",
+      "时蔬豆腐饭",
+      "鲜榨橙汁",
+      "南瓜小米粥"
+    ],
+    "search": [
+      "番茄牛腩饭"
+    ],
+    "detailUrl": "https://jionbobby-commits.github.io/takeaway-system/#/dish/1",
+    "cartState": "{\"disabled\":true,\"text\":\"静态展示 · 不可下单\",\"modal\":false,\"localCart\":[{\"dishId\":5,\"name\":\"南瓜小米粥\",\"emoji\":\"🥗\",\"color\":\"#f3edff\",\"price\":\"6.00\",\"quantity\":2}],\"body\":\"只读静态展示 GitHub Pages 仅展示随构建发布的种子快照，未连接线上 Django；登录、注册、下单和管理后台请使用本地完整版。\\n外卖点餐\\n🔍\\n首页\\n只读展示\\n🛒\\n2\\n🛒 购物车\\n共 2 件商品 · 静态展示仅支持本机预览，不会提交订单或连接数据库\\n🥗\\n南瓜小米粥\\n¥6.00\\n−\\n2\\n＋\\n¥12.00\\n删除\\n清空购物车\\n继续点餐 →\\n订单合计\\n商品件数\\n2 件\\n参考金额\\n¥12.00\\n合计\\n¥12.00\\n静态展示 · 不可下单\\n\\n当前为 GitHub Pages 静态展示。购物车只保存在你的浏览器，本页不会向服务器提交订单；请在本地完整版体验真实下单。\\n\\n外卖点餐系统 · Python + Django · Vue 3 + Vite · SQLite\"}",
+    "login": {
+      "url": "https://jionbobby-commits.github.io/takeaway-system/#/login",
+      "controls": {
+        "inputs": [
+          true,
+          true
+        ],
+        "buttons": [
+          [
+            "静态展示 · 登录不可用",
+            true
+          ]
+        ]
+      }
+    },
+    "admin": {
+      "url": "https://jionbobby-commits.github.io/takeaway-system/#/admin/login",
+      "controls": {
+        "inputs": [
+          true,
+          true
+        ],
+        "buttons": [
+          [
+            "静态展示 · 后台不可用",
+            true
+          ]
+        ]
+      }
+    },
+    "ordersGuard": {
+      "url": "https://jionbobby-commits.github.io/takeaway-system/#/login?redirect=/orders&offline=1",
+      "notice": true
+    },
+    "adminGuard": {
+      "url": "https://jionbobby-commits.github.io/takeaway-system/#/admin/login?redirect=/admin&offline=1",
+      "notice": true
+    },
+    "mobile": {
+      "innerWidth": 390,
+      "outerWidth": 390,
+      "clientW": 390,
+      "scrollW": 390,
+      "scrollH": 1573,
+      "cards": 5,
+      "brandName": "none",
+      "overflows": 0,
+      "localCart": null
+    }
+  },
+  "localRegression": {
+    "mode": "normal build, real Django API and SQLite",
+    "viewport": 390,
+    "width": 390,
+    "scrollWidth": 390,
+    "cards": 5,
+    "staticBanner": false,
+    "apiResponses": [
+      200,
+      200
+    ],
+    "errors": []
+  },
+  "notes": [
+    "Chrome real network loaded from github.io; these checks are post-fix build index-Bgfr_CyL.js / index-1SvLrch8.css.",
+    "No Django backend is deployed at this URL. Auth/admin forms are intentionally disabled in static mode.",
+    "A documentation-only commit may follow this code commit; it does not change the tested frontend artifact."
+  ]
+}

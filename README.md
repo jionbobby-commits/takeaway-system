@@ -3,13 +3,13 @@
 **Python 课程设计 · Django REST API + Vue 3 前后端分离 · 本地全栈可运行**
 
 [![Deploy Vue frontend to GitHub Pages](https://github.com/jionbobby-commits/takeaway-system/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/jionbobby-commits/takeaway-system/actions/workflows/deploy-pages.yml)
-<!-- LIVE_BADGE_TO_UPDATE -->
+[![在线演示](https://img.shields.io/badge/在线演示-GitHub%20Pages-ff5b29)](https://jionbobby-commits.github.io/takeaway-system/)
 
 > 面向校园场景的点餐课程项目。它把菜单浏览、注册登录、购物车、服务端计价下单、订单状态流转和后台管理串成了一套可实际运行的系统；**它是课程设计，不是可直接商用的外卖平台**。
 
 ## 🌐 在线演示
 
-**在线地址：<!-- URL_TO_UPDATE_AFTER_DEPLOYMENT -->**
+**在线地址：https://jionbobby-commits.github.io/takeaway-system/**
 
 GitHub Pages 托管的是本仓库前端的 **只读静态展示模式**：构建时读取从干净种子库导出的 5 道菜、3 个分类、3 个标签；浏览器中可体验首页、分类/搜索/排序、菜品详情和本机预览购物车。页面顶部始终显示“只读静态展示”，不会伪装成在线后端。
 
@@ -159,7 +159,7 @@ GitHub Actions 使用以下环境构建只读展示：`VITE_STATIC_DEMO=true`、
 | `manage.py check` / `makemigrations --check --dry-run` / `pip check` | 退出码 0；无问题、无迁移漂移、无破损依赖 |
 | Django 自动测试 `accounts + dishes + orders` | **85 项，OK，22.598s**（accounts 27、dishes 37、orders 21） |
 | 真实 HTTP 验收 `scripts/http_smoke_test.py` | **139 PASS / 0 FAIL**，退出码 0；认证/CSRF/权限/目录/服务端计价/快照/归属/订单状态机 |
-| Vite 生产构建 | 122 modules transformed，exit 0；本地真实 API 模式与静态只读模式分别验证 |
+| Vite 生产构建 | 123 modules transformed，exit 0；本地真实 API 模式与静态只读模式分别验证 |
 | 真实 Chrome 流程 | 首页→列表→详情→购物车→注册→登录→下单→管理员接单/配送/完成→用户看到已完成；普通用户被后台拒绝；分类/标签/菜品实际新增编辑成功 |
 | GitHub Pages 线上验收 | 见 [docs/GITHUB_DEPLOYMENT_REPORT.md](docs/GITHUB_DEPLOYMENT_REPORT.md)（部署地址、Actions 结果、线上浏览器实测与能力边界） |
 
