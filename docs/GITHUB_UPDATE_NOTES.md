@@ -2,6 +2,8 @@
 
 本次更新把一个“已整合的完整全栈课程项目 + 可公开访问的只读前端展示”发布到公开仓库 `jionbobby-commits/takeaway-system` 的 `main`。线上静态演示地址：**https://jionbobby-commits.github.io/takeaway-system/**。
 
+> 2026-12-23 状态更新：演示菜单已从 5 道扩充为 20 道，并重新生成只读静态快照；下文保留上一轮发布时记录，最新变化见 CHANGELOG 与最新提交。
+
 > 更新前 `main` 基线：`a134ce8a8432ccaf0ad3be2ddfefd4059df243bb`。Git 历史未重写，本次为在其上的正常新提交。公开内容使用团队化名；课程实验报告、原始组员归档和任何数据库/密钥不在公开树中。
 
 ## 1. 功能变化（相对更新前）

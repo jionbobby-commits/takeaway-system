@@ -11,7 +11,7 @@
 
 **在线地址：https://jionbobby-commits.github.io/takeaway-system/**
 
-GitHub Pages 托管的是本仓库前端的 **只读静态展示模式**：构建时读取从干净种子库导出的 5 道菜、3 个分类、3 个标签；浏览器中可体验首页、分类/搜索/排序、菜品详情和本机预览购物车。页面顶部始终显示“只读静态展示”，不会伪装成在线后端。
+GitHub Pages 托管的是本仓库前端的 **只读静态展示模式**：构建时读取从本地演示库导出的 20 道菜、3 个分类、3 个标签；浏览器中可体验首页、分类/搜索/排序、菜品详情和本机预览购物车。页面顶部始终显示“只读静态展示”，不会伪装成在线后端。
 
 | 能力 | GitHub Pages 在线演示 | 本地完整模式 |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ $env:DJANGO_SECRET_KEY = [guid]::NewGuid().ToString("N")   # 仅当前终端，�
 ..venvScriptspython.exe manage.py runserver 127.0.0.1:8000
 ```
 
-- `seed_demo` 是幂等命令：首次写入 5 菜/3 分类/3 标签，不创建任何用户。
+- `seed_demo` 是幂等命令：将演示菜单补齐到 20 菜/3 分类/3 标签（保留已有同名菜品且不覆盖），不创建或修改用户。
 - 每个新终端都需重新设置临时 `DJANGO_SECRET_KEY`；缺失时应用会明确报错而不会使用仓库内密钥。
 - 健康检查：<http://127.0.0.1:8000/api/health/> → HTTP 200，`{"status":"ok","message":"Takeaway System Backend Running"}`。
 

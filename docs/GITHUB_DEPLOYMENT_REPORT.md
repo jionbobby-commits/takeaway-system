@@ -5,9 +5,11 @@
 ## 1. 结论先行
 
 - **已完成真实 GitHub 更新和 GitHub Pages 部署**：公开地址 **https://jionbobby-commits.github.io/takeaway-system/** 通过 HTTPS 返回 200，实际 Chrome 正常渲染。
-- 线上是 **只读静态展示模式**，不是在线 Django 后端：可看 5 道菜快照、3 个分类与 3 个标签，可筛选/排序/搜索、看详情、在本机预览购物车；**注册、登录、下单、订单管理与管理后台不可用且界面明确禁用**，没有伪造成功或上传真实用户数据库。
+- 线上是 **只读静态展示模式**，不是在线 Django 后端：可看 20 道菜快照、3 个分类与 3 个标签，可筛选/排序/搜索、看详情、在本机预览购物车；**注册、登录、下单、订单管理与管理后台不可用且界面明确禁用**，没有伪造成功或上传真实用户数据库。
 - 本次实际发布通过 GitHub API（远程 Git 数据接口 + Actions + Pages）完成；**没有打开/操作 GitHub Desktop 做这些工作**，也没有改本地旧 Git 工作区。发布指南是未来人工维护步骤。
 - 已检查并修复线上手机宽度溢出：390×844 初测 `innerWidth=463 / scrollWidth=463`，修复 CSS 后硬刷新实测 `innerWidth=scrollWidth=390`、越界元素 0。
+
+> 2026-12-23 更新：演示菜单已由 5 道扩充为 20 道，并同步更新静态快照与 Pages；本节及以下数字、Actions 记录为 2026-12-22 首次发布时的可追溯记录，最新状态以仓库 CHANGELOG、新提交和 Actions 运行记录为准。
 
 ## 2. 发布版本与工作流实际结果
 
@@ -24,7 +26,7 @@ GitHub Pages API 的 `build_type=workflow` 已实际启用；此后的文档同�
 ## 3. 静态只读模式如何实现
 
 - `frontend/src/config/runtime.js`：`STATIC_DEMO` 仅由**构建时** `VITE_STATIC_DEMO=true` 开启；默认本地/普通构建为 false。静态写操作在发请求前拒绝，错误 code 为 `STATIC_DEMO`、status 503，不会偷偷调用本地或线上 API。
-- `frontend/src/data/staticDemoCatalog.json`：由干净种子数据库导出 5 菜/3 分类/3 标签快照（含描述、价格两位字符串、真实标签关系）；不包含任何用户、订单、会话、管理员、哈希、密码、SQLite 文件或密钥。
+- `frontend/src/data/staticDemoCatalog.json`：由本地种子演示数据库导出 20 菜/3 分类/3 标签快照（含描述、价格两位字符串、真实标签关系）；不包含任何用户、订单、会话、管理员、哈希、密码、SQLite 文件或密钥。
 - `frontend/src/api/dish.js`：静态模式只用菜单快照做分类/标签/关键词筛选、排序、分页、详情；不存在返回 404 语义。默认本地模式继续调用真实 Django `/api/v1/`。
 - `frontend/src/App.vue`、Home/Detail/Cart/TopNav/Auth 等：顶部黄色“只读静态展示”横幅；首页/详情/购物车说明静态性质；隐藏订单/我的入口；“只读展示”徽标；登录/注册/管理员按钮 disabled 并展示原因。
 - 配置通过 Vite 环境变量：`VITE_STATIC_DEMO=true`、`VITE_BASE_PATH=/takeaway-system/`、`VITE_ROUTER_MODE=hash`。使用 hash 路由使 `#/dish/<id>` 等子路由可直接刷新，不请求服务器端路由；静态资源按仓库子路径加载。

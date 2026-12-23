@@ -3,7 +3,7 @@
     "kind": "read-only static demo snapshot",
     "source": "Verified local Django seed_demo database",
     "note": "GitHub Pages displays this bundled snapshot only; it is not live API data.",
-    "generatedAt": "2026-12-22T14:16:39.589266Z"
+    "generatedAt": "2026-12-23T15:22:12.421008Z"
   },
   "categories": [
     {
@@ -37,6 +37,295 @@
     }
   ],
   "dishes": [
+    {
+      "id": 20,
+      "name": "菌菇豆腐汤",
+      "price": "10.80",
+      "category_id": 3,
+      "category_name": "素食轻食",
+      "description": "鲜菇嫩豆腐慢煮清汤，暖胃鲜甜。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.433856",
+      "updated_at": "2026-12-23 15:21:51.433877",
+      "tags": [
+        {
+          "id": 1,
+          "name": "招牌"
+        },
+        {
+          "id": 2,
+          "name": "素食"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "田园蔬果沙拉",
+      "price": "18.50",
+      "category_id": 3,
+      "category_name": "素食轻食",
+      "description": "多种时蔬配爽口油醋汁，清新又饱腹。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.432303",
+      "updated_at": "2026-12-23 15:21:51.432322",
+      "tags": [
+        {
+          "id": 2,
+          "name": "素食"
+        },
+        {
+          "id": 3,
+          "name": "新品"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "黑糖珍珠奶茶",
+      "price": "13.00",
+      "category_id": 2,
+      "category_name": "饮品小食",
+      "description": "黑糖香浓，珍珠软糯，经典校园人气奶茶。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.430762",
+      "updated_at": "2026-12-23 15:21:51.430785",
+      "tags": [
+        {
+          "id": 1,
+          "name": "招牌"
+        },
+        {
+          "id": 3,
+          "name": "新品"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "蜂蜜黄油薯角",
+      "price": "12.00",
+      "category_id": 2,
+      "category_name": "饮品小食",
+      "description": "外脆内绵的薯角裹上蜂蜜黄油，甜咸适口。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.429190",
+      "updated_at": "2026-12-23 15:21:51.429210",
+      "tags": [
+        {
+          "id": 3,
+          "name": "新品"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "香甜玉米杯",
+      "price": "8.00",
+      "category_id": 2,
+      "category_name": "饮品小食",
+      "description": "粒粒香甜的玉米粒，轻食加餐刚刚好。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.427560",
+      "updated_at": "2026-12-23 15:21:51.427575",
+      "tags": [
+        {
+          "id": 2,
+          "name": "素食"
+        },
+        {
+          "id": 3,
+          "name": "新品"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "香酥鸡米花",
+      "price": "15.00",
+      "category_id": 2,
+      "category_name": "饮品小食",
+      "description": "外酥里嫩的一口鸡米花，配番茄蘸酱。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.426141",
+      "updated_at": "2026-12-23 15:21:51.426158",
+      "tags": [
+        {
+          "id": 1,
+          "name": "招牌"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "蜂蜜柚子茶",
+      "price": "9.50",
+      "category_id": 2,
+      "category_name": "饮品小食",
+      "description": "酸甜柚子与蜂蜜交融，温润清爽。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.424952",
+      "updated_at": "2026-12-23 15:21:51.424968",
+      "tags": []
+    },
+    {
+      "id": 13,
+      "name": "生椰拿铁",
+      "price": "14.90",
+      "category_id": 2,
+      "category_name": "饮品小食",
+      "description": "椰乳与浓缩咖啡融合，椰香顺滑。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.423550",
+      "updated_at": "2026-12-23 15:21:51.423566",
+      "tags": [
+        {
+          "id": 3,
+          "name": "新品"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "冰鲜柠檬茶",
+      "price": "10.00",
+      "category_id": 2,
+      "category_name": "饮品小食",
+      "description": "鲜柠檬现捣，茶香清爽，少糖更解腻。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.422072",
+      "updated_at": "2026-12-23 15:21:51.422091",
+      "tags": [
+        {
+          "id": 1,
+          "name": "招牌"
+        },
+        {
+          "id": 3,
+          "name": "新品"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "香菇滑鸡饭",
+      "price": "21.80",
+      "category_id": 1,
+      "category_name": "主食套餐",
+      "description": "鲜香香菇与嫩滑鸡腿肉同蒸，汤汁拌饭更香。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.420550",
+      "updated_at": "2026-12-23 15:21:51.420567",
+      "tags": [
+        {
+          "id": 3,
+          "name": "新品"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "金牌猪脚饭",
+      "price": "28.00",
+      "category_id": 1,
+      "category_name": "主食套餐",
+      "description": "软糯卤猪脚配酸菜与卤蛋，胶质丰富。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.419037",
+      "updated_at": "2026-12-23 15:21:51.419055",
+      "tags": [
+        {
+          "id": 1,
+          "name": "招牌"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "香辣牛肉拌饭",
+      "price": "29.80",
+      "category_id": 1,
+      "category_name": "主食套餐",
+      "description": "香辣牛肉配拌饭酱与时蔬，微辣开胃。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.417527",
+      "updated_at": "2026-12-23 15:21:51.417546",
+      "tags": [
+        {
+          "id": 1,
+          "name": "招牌"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "咖喱鸡肉饭",
+      "price": "24.50",
+      "category_id": 1,
+      "category_name": "主食套餐",
+      "description": "浓郁咖喱慢炖鸡肉与土豆，拌饭更香。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.415806",
+      "updated_at": "2026-12-23 15:21:51.415826",
+      "tags": [
+        {
+          "id": 3,
+          "name": "新品"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "黑椒鸡排饭",
+      "price": "25.80",
+      "category_id": 1,
+      "category_name": "主食套餐",
+      "description": "现煎鸡排淋黑椒汁，搭配米饭与玉米时蔬。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.413942",
+      "updated_at": "2026-12-23 15:21:51.413965",
+      "tags": [
+        {
+          "id": 1,
+          "name": "招牌"
+        },
+        {
+          "id": 3,
+          "name": "新品"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "招牌卤肉饭",
+      "price": "23.80",
+      "category_id": 1,
+      "category_name": "主食套餐",
+      "description": "慢火卤制的五花肉，配卤蛋与青菜，咸香下饭。",
+      "image": "",
+      "is_available": true,
+      "created_at": "2026-12-23 15:21:51.409733",
+      "updated_at": "2026-12-23 15:21:51.409760",
+      "tags": [
+        {
+          "id": 1,
+          "name": "招牌"
+        }
+      ]
+    },
     {
       "id": 5,
       "name": "南瓜小米粥",
